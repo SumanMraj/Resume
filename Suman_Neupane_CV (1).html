@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suman Neupane — IT Technician & Desktop Support</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f6f1;
+    --surface: #ffffff;
+    --border: #e5e0d8;
+    --ink: #1a1814;
+    --ink-muted: #6b6560;
+    --ink-light: #a09890;
+    --accent: #2d5a3d;
+    --accent-light: #e8f0eb;
+    --accent2: #c4773a;
+    --accent2-light: #faf0e6;
+    --tag-bg: #f0ede8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: var(--accent); width: 0%; z-index: 999;
+    transition: width 0.1s linear;
+  }
+
+  /* ── LAYOUT ── */
+  .wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 0 40px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.0;
+    letter-spacing: -1px;
+    color: var(--ink);
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--ink-muted);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .tag.green {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .tag.amber {
+    background: var(--accent2-light);
+    color: var(--accent2);
+  }
+
+  .hero-contact {
+    text-align: right;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.9;
+  }
+
+  .hero-contact a { color: var(--accent); text-decoration: none; }
+  .hero-contact a:hover { text-decoration: underline; }
+
+  /* ── STATS BAR ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 28px 0;
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    background: rgba(248, 246, 241, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0;
+    margin: 0 -24px;
+    padding: 0 24px;
+  }
+
+  .nav-inner {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-link {
+    display: block;
+    padding: 14px 18px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 52px 0 0;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--ink);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── PROFILE ── */
+  .profile-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink-muted);
+    max-width: 720px;
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: var(--surface);
+    transition: box-shadow 0.2s;
+  }
+
+  .exp-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+
+  .exp-header {
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    user-select: none;
+  }
+
+  .exp-header:hover { background: var(--bg); }
+
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .exp-company {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+
+  .exp-meta {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-top: 4px;
+  }
+
+  .exp-chevron {
+    font-size: 18px;
+    color: var(--ink-light);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .exp-card.open .exp-chevron { transform: rotate(180deg); }
+
+  .exp-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .exp-card.open .exp-body { max-height: 2000px; }
+
+  .exp-body-inner { padding: 0 24px 24px; }
+
+  .exp-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+
+  /* Greenbox accordion categories */
+  .gb-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 600px) { .gb-grid { grid-template-columns: 1fr; } }
+
+  .gb-block {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+
+  .gb-block-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .gb-block ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .gb-block ul li {
+    font-size: 13px;
+    color: var(--ink-muted);
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .gb-block ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-bullets li {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    padding: 5px 0 5px 20px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-bullets li:last-child { border-bottom: none; }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .tools-used {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-chip {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
+
+  .skill-group-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-bar-item { margin-bottom: 14px; }
+
+  .skill-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .skill-bar-label span:last-child { color: var(--ink-light); font-size: 12px; }
+
+  .skill-bar-track {
+    height: 5px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 10px;
+    width: 0%;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .skill-tags-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+
+  .skill-tag {
+    background: var(--tag-bg);
+    color: var(--ink-muted);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 400;
+    border: 1px solid var(--border);
+  }
+
+  /* ── CERTS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) { .certs-grid { grid-template-columns: 1fr; } }
+
+  .cert-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .cert-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+
+  .cert-issuer {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .cert-name { font-size: 13.5px; color: var(--ink); font-weight: 500; }
+
+  .cert-meta {
+    font-size: 11.5px;
+    color: var(--ink-light);
+    margin-top: 5px;
+  }
+
+  .cert-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--accent2);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .cert-link:hover { text-decoration: underline; }
+
+  .cert-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .cert-badge.google { background: #e8f0eb; }
+  .cert-badge.ibm { background: #e6f0fc; }
+  .cert-badge.coursera { background: #faf0e6; }
+  .cert-badge.linkedin { background: #e6f2f8; }
+
+  /* ── EDUCATION ── */
+  .edu-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .edu-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    background: var(--surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .edu-degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .edu-year {
+    font-size: 12px;
+    color: var(--ink-light);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-note { font-size: 12px; color: var(--ink-light); }
+
+  .print-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .print-btn:hover { background: #1e3f2c; }
+
+  @media print {
+    #progress, .nav, .print-btn { display: none !important; }
+    .section { opacity: 1 !important; transform: none !important; }
+    .exp-body { max-height: none !important; }
+    body { background: white; }
+  }
+
+  @media (max-width: 680px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-contact { text-align: left; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="hero-name">Suman <em>Neupane</em></div>
+      <div class="hero-title">IT Technician · Desktop Support · Cybersecurity</div>
+      <div class="hero-tags">
+        <span class="tag green">🇳🇿 Permanent Resident</span>
+        <span class="tag amber">Class 2 Licence</span>
+        <span class="tag">Wellington, NZ</span>
+        <span class="tag">Open to Opportunities</span>
+      </div>
+    </div>
+    <div class="hero-contact">
+      <a href="tel:+64226067903">022 606 7903</a><br>
+      <a href="mailto:Megraj58447@gmail.com">Megraj58447@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/suman-neupane-3417421a2/" target="_blank">LinkedIn Profile</a><br>
+      34 Glan Mire Rd, Newlands, Wellington
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" data-count="2">0</div>
+      <div class="stat-label">Years in IT</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="8">0</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="3">0</div>
+      <div class="stat-label">Major Clients</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="10">0</div>
+      <div class="stat-label">Tech Skills</div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-link" href="#profile">Profile</a>
+      <a class="nav-link" href="#experience">Experience</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#certifications">Certifications</a>
+      <a class="nav-link" href="#education">Education</a>
+    </div>
+  </nav>
+
+  <!-- PROFILE -->
+  <section class="section" id="profile">
+    <div class="section-header">
+      <h2 class="section-title">Profile</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="profile-text">
+      IT Technician with hands-on experience in hardware support, device imaging, networking, and enterprise service tools including ServiceNow, CyberArk, Citrix, and Blancco. Skilled in diagnosing and resolving technical issues, deploying and refurbishing devices across multiple platforms (Windows, macOS, iOS, network hardware), and supporting users across Windows and Linux environments. Brings strong communication, problem-solving, and teamwork, with proven reliability in both full-time and project-based roles. Permanent Resident committed to building a long-term IT career in New Zealand.
+    </p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-header">
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-list">
+
+      <!-- AXIOM -->
+      <div class="exp-card" id="card-axiom">
+        <div class="exp-header" onclick="toggleCard('card-axiom')">
+          <div>
+            <div class="exp-role">Desktop Support Engineer</div>
+            <div class="exp-company">Axiom Technologies</div>
+            <div class="exp-meta">Jul 2025 – Present &nbsp;·&nbsp; Casual (after-hours) &nbsp;·&nbsp; Wellington, NZ</div>
+          </div>
+          <div class="exp-chevron">⌄</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-body-inner">
+            <div class="exp-divider"></div>
+            <ul class="exp-bullets">
+              <li>Managed incidents in ServiceNow, ensuring accurate logging and SLA-compliant resolution.</li>
+              <li>Used CyberArk for privileged access management and secure credential workflows.</li>
+              <li>Provided Citrix remote support for end-user connectivity and application delivery issues.</li>
+              <li>Prioritised and dispatched cases, coordinating with technical teams to improve resolution times.</li>
+              <li>Completed project work for Wipro, Microsoft, and AECOM across Wellington.</li>
+            </ul>
+            <div class="tools-used">
+              <span class="tool-chip">ServiceNow</span>
+              <span class="tool-chip">CyberArk</span>
+              <span class="tool-chip">Citrix</span>
+              <span class="tool-chip">Windows</span>
+              <span class="tool-chip">AECOM</span>
+              <span class="tool-chip">Wipro</span>
+              <span class="tool-chip">Microsoft</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GREENBOX -->
+      <div class="exp-card open" id="card-greenbox">
+        <div class="exp-header" onclick="toggleCard('card-greenbox')">
+          <div>
+            <div class="exp-role">IT Technician</div>
+            <div class="exp-company">Greenbox Group Pty Ltd</div>
+            <div class="exp-meta">Feb 2025 – Present &nbsp;·&nbsp; Full-time &nbsp;·&nbsp; Wellington, NZ</div>
+          </div>
+          <div class="exp-chevron">⌄</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-body-inner">
+            <div class="exp-divider"></div>
+            <p style="font-size:13px; color:var(--ink-muted); margin-bottom:16px;">
+              Working at a specialist IT asset recovery and refurbishment facility, responsible for the full lifecycle of enterprise devices — from intake and triage through secure data erasure, testing, grading, and final dispatch for remarketing.
+            </p>
+            <div class="gb-grid">
+              <div class="gb-block">
+                <div class="gb-block-title">🖥 Device Sorting & Triage</div>
+                <ul>
+                  <li>Sorted and catalogued incoming devices: PCs, Macs, iPads, iPhones, tablets, telecoms, servers, and network switches</li>
+                  <li>Registered all hardware into <strong>Unify</strong> — Greenbox's centralised tracking system for projects, logistics, and data security compliance</li>
+                  <li>Assessed physical condition and flagged units for repair, wipe, or disposal</li>
+                </ul>
+              </div>
+              <div class="gb-block">
+                <div class="gb-block-title">🔒 Secure Data Erasure</div>
+                <ul>
+                  <li>Wiped PCs and Windows devices using <strong>Blancco</strong> software for certified, compliance-grade data destruction</li>
+                  <li>Erased macOS devices via Apple's full erase and reinstall workflow (DFU/Recovery Mode), then validated with Blancco</li>
+                  <li>Performed CLI-based data wiping on Cisco and Juniper servers and switches using <strong>PuTTY</strong> terminal commands</li>
+                  <li>Ensured all erasure met corporate IT policy and data security standards</li>
+                </ul>
+              </div>
+              <div class="gb-block">
+                <div class="gb-block-title">⚙️ BIOS Setup & Imaging</div>
+                <ul>
+                  <li>Configured BIOS/UEFI settings across different PC manufacturers: Dell, HP, Lenovo — each with distinct BIOS environments</li>
+                  <li>Managed macOS reinstallation via Recovery Mode or Apple Configurator, distinct from Windows imaging workflows</li>
+                  <li>Handled multi-model device imaging and OS deployment for refurb readiness</li>
+                </ul>
+              </div>
+              <div class="gb-block">
+                <div class="gb-block-title">🌐 Network Hardware</div>
+                <ul>
+                  <li>Processed enterprise servers and network switches from Cisco and Juniper</li>
+                  <li>Used PuTTY and CLI command-line workflows to wipe and reset configuration data</li>
+                  <li>Troubleshot connectivity and hardware issues in coordination with the team</li>
+                </ul>
+              </div>
+              <div class="gb-block">
+                <div class="gb-block-title">🧪 Testing & Quality Grading</div>
+                <ul>
+                  <li>Ran diagnostic tests and performance checks post-wipe to validate hardware reliability</li>
+                  <li>Assigned condition grades to devices before dispatch to the refurbishment team</li>
+                  <li>Identified hardware faults and escalated or resolved them through team troubleshooting</li>
+                </ul>
+              </div>
+              <div class="gb-block">
+                <div class="gb-block-title">🖨 General IT Support</div>
+                <ul>
+                  <li>Resolved issues with Dymo label printers used in the warehouse workflow</li>
+                  <li>Supported peripheral troubleshooting (printers, scanners, USB hubs)</li>
+                  <li>Collaborated with team to diagnose and fix edge-case hardware and software problems</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tools-used">
+              <span class="tool-chip">Unify (Greenbox)</span>
+              <span class="tool-chip">Blancco</span>
+              <span class="tool-chip">PuTTY / CLI</span>
+              <span class="tool-chip">Cisco IOS</span>
+              <span class="tool-chip">Juniper</span>
+              <span class="tool-chip">macOS Recovery</span>
+              <span class="tool-chip">Dell BIOS</span>
+              <span class="tool-chip">HP BIOS</span>
+              <span class="tool-chip">Lenovo BIOS</span>
+              <span class="tool-chip">Windows Imaging</span>
+              <span class="tool-chip">Dymo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-group-title">Enterprise Tools</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>ServiceNow</span><span>ITSM / Ticketing</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>CyberArk</span><span>PAM</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Citrix</span><span>Remote Access</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Blancco</span><span>Data Erasure</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Unify</span><span>Asset Tracking</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Hardware & OS</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Windows</span><span>Desktop / Deployment</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>macOS</span><span>Imaging / Recovery</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Linux</span><span>CLI Usage</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Hardware Troubleshooting</span><span>Desktops / Laptops</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Network Devices</span><span>Cisco / Juniper / PuTTY</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Networking & Security</div>
+        <div class="skill-tags-wrap">
+          <span class="skill-tag">TCP/IP</span>
+          <span class="skill-tag">Wireshark</span>
+          <span class="skill-tag">Network Setup</span>
+          <span class="skill-tag">VPN / Citrix</span>
+          <span class="skill-tag">Switches & Routers</span>
+          <span class="skill-tag">Cybersecurity Fundamentals</span>
+          <span class="skill-tag">Risk Management</span>
+          <span class="skill-tag">Data Security Compliance</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Development & Soft Skills</div>
+        <div class="skill-tags-wrap">
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">HTML / CSS</span>
+          <span class="skill-tag">Leadership</span>
+          <span class="skill-tag">Team Collaboration</span>
+          <span class="skill-tag">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section" id="certifications">
+    <div class="section-header">
+      <h2 class="section-title">Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">Google</div>
+          <div class="cert-name">Foundations of Cybersecurity</div>
+          <div class="cert-meta">Issued Feb 2026 · ID: XESLMT6RZJO9</div>
+          <a class="cert-link" href="https://www.coursera.org/account/accomplishments/records/XESLMT6RZJO9" target="_blank">View credential ↗</a>
+        </div>
+        <div class="cert-badge google">🔒</div>
+      </div>
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">Google</div>
+          <div class="cert-name">Play It Safe: Manage Security Risks</div>
+          <div class="cert-meta">Issued Feb 2026 · ID: TC05WM5889BR</div>
+          <a class="cert-link" href="https://www.coursera.org/account/accomplishments/records/TC05WM5889BR" target="_blank">View credential ↗</a>
+        </div>
+        <div class="cert-badge google">🛡</div>
+      </div>
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">Google</div>
+          <div class="cert-name">Connect and Protect: Networks & Network Security</div>
+          <div class="cert-meta">Issued Apr 2026 · ID: REXHUEENSK46</div>
+          <a class="cert-link" href="https://www.coursera.org/account/accomplishments/records/REXHUEENSK46" target="_blank">View credential ↗</a>
+        </div>
+        <div class="cert-badge google">🌐</div>
+      </div>
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">Coursera</div>
+          <div class="cert-name">Wireshark for Beginners: TCP/IP Protocol Fundamentals</div>
+          <div class="cert-meta">Issued Apr 2026 · ID: EJJO4SWXKGY7</div>
+          <a class="cert-link" href="https://www.coursera.org/account/accomplishments/records/EJJO4SWXKGY7" target="_blank">View credential ↗</a>
+        </div>
+        <div class="cert-badge coursera">📡</div>
+      </div>
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">Coursera</div>
+          <div class="cert-name">Wireshark for Beginners: Capture Packets</div>
+          <div class="cert-meta">Issued Apr 2026 · ID: 0YT4OTZZP52M</div>
+          <a class="cert-link" href="https://www.coursera.org/account/accomplishments/records/0YT4OTZZP52M" target="_blank">View credential ↗</a>
+        </div>
+        <div class="cert-badge coursera">📦</div>
+      </div>
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">IBM</div>
+          <div class="cert-name">Tools for Data Science</div>
+          <div class="cert-meta">Issued Feb 2026 · ID: GC0A3APR2NYC</div>
+          <a class="cert-link" href="https://www.coursera.org/account/accomplishments/records/GC0A3APR2NYC" target="_blank">View credential ↗</a>
+        </div>
+        <div class="cert-badge ibm">🔬</div>
+      </div>
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">IBM</div>
+          <div class="cert-name">What is Data Science?</div>
+          <div class="cert-meta">Issued Jan 2026 · ID: ZABFTWZIG4TS</div>
+          <a class="cert-link" href="https://www.coursera.org/account/accomplishments/records/ZABFTWZIG4TS" target="_blank">View credential ↗</a>
+        </div>
+        <div class="cert-badge ibm">📊</div>
+      </div>
+      <div class="cert-card">
+        <div>
+          <div class="cert-issuer">LinkedIn</div>
+          <div class="cert-name">DevOps Foundations</div>
+          <div class="cert-meta">Issued May 2021</div>
+        </div>
+        <div class="cert-badge linkedin">⚙️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-header">
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-list">
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Bachelor of Information Technology</div>
+          <div class="edu-school">Toi Ohomai Institute of Technology, Tauranga</div>
+        </div>
+        <div class="edu-year">Graduated Feb 2025</div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Diploma in Web Design & Development</div>
+          <div class="edu-school">Toi Ohomai Institute of Technology, Tauranga &nbsp;·&nbsp; Level 5 & 6 (Software Development)</div>
+        </div>
+        <div class="edu-year">Feb 2022</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-note">References available upon request · Visa: Permanent Resident (NZ) · Driver's Licence: Class 2</span>
+    <button class="print-btn" onclick="window.print()">⎙ Save as PDF</button>
+  </div>
+
+</div>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+
+  // Stat counters
+  function animateCounters() {
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseInt(el.dataset.count);
+      const suffix = el.dataset.suffix || '+';
+      let current = 0;
+      const step = Math.ceil(target / 30);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 40);
+    });
+  }
+
+  // Intersection observer for sections and skill bars
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate skill bars inside
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.section').forEach(s => io.observe(s));
+
+  // Trigger counters after slight delay
+  setTimeout(animateCounters, 400);
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // Accordion
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
